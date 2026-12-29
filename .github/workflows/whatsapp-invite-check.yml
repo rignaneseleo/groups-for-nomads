@@ -346,6 +346,7 @@ jobs:
                 owner: context.repo.owner,
                 repo: context.repo.repo,
                 issue_number: existing.number,
+                title: `${titlePrefix} (0 confirmed)`,
                 body,
               });
               core.info(`Issue #${existing.number} stays open: ${inconclusive.length} links have an unknown state.`);

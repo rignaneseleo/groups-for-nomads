@@ -330,7 +330,7 @@ def main() -> int:
         offline_records = [r for r in offline_records if r["reason"] != REASON_REVOKED]
         for record in unsure:
             reason = f"possibly offline: {REASON_REVOKED}, but this run got partial pages"
-            del inactive_urls[record["url"]]
+            inactive_urls.pop(record["url"], None)
             inconclusive_urls[record["url"]] = reason
             inconclusive_records.append({**record, "reason": reason})
         print(f"Partial pages in this run: {len(unsure)} offline results are now inconclusive")
