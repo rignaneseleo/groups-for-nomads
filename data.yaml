@@ -3126,15 +3126,6 @@ groups:
     tags:
       - networking
       - social
-  - name: Nómadas digitales Indonesia
-    platform: whatsapp
-    url: https://www.gruposviajeros.com/grupo-whatsapp/nomadas-digitales-en-indonesia/
-    locations:
-      - continent: Asia
-        country_id: ID
-    tags:
-      - networking
-      - social
   - name: Bandung Freelancers
     platform: meetup
     url: https://www.meetup.com/bandung-freelancers/
@@ -4157,15 +4148,6 @@ groups:
     tags:
       - networking
       - social
-  - name: Nómadas digitales Indonesia
-    platform: whatsapp
-    url: https://www.gruposviajeros.com/grupo-whatsapp/nomadas-digitales-en-espana/
-    locations:
-      - continent: Europe
-        country_id: ES
-    tags:
-      - networking
-      - social
   - name: Digital Nomads Spain
     platform: facebook
     url: https://es-es.facebook.com/groups/digitalnomadsspain/
@@ -4451,15 +4433,6 @@ groups:
   - name: Welcome to r/Thailand
     platform: reddit
     url: https://www.reddit.com/r/Thailand/
-    locations:
-      - continent: Asia
-        country_id: TH
-    tags:
-      - networking
-      - social
-  - name: Nómadas digitales en Tailandia
-    platform: whatsapp
-    url: https://www.gruposviajeros.com/grupo-whatsapp/nomadas-digitales-en-tailandia/
     locations:
       - continent: Asia
         country_id: TH
@@ -5866,3 +5839,17 @@ groups:
       - housing
       - pets
       - exploring
+  - name: 'The Village: Santa Teresa'
+    platform: instagram
+    url: https://www.instagram.com/thevillagecommunity.co/
+    locations:
+      - continent: Central America
+        country_id: CR
+        city: Santa Teresa
+    language_id: en
+    commercial: true
+    tags:
+      - social
+      - events
+      - accommodation
+    description: 'Community for travelers and locals in Santa Teresa, Costa Rica: daily events calendar, places to stay and local perks. Website: https://thevillagecommunity.co'
