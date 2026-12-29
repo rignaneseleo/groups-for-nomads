@@ -348,7 +348,7 @@ groups:
     locations:
       - continent: South America
         country_id: PE
-  
+
   - name: "Traveling in Peru 🇵🇪🎒🚙⛰️🏍️"
     platform: whatsapp
     url: https://chat.whatsapp.com/I6JorMDxvzd6Y2F1KwKLUm
@@ -634,7 +634,8 @@ groups:
       - legal
       - finance
       - advice
-  - name: "MoodOut - Lista de Eventos - NO CHAT 🗣️ - Buenos Aires Open Group - Invite your friends!"
+  - name: "MoodOut - Lista de Eventos - NO CHAT 🗣️ - Buenos Aires Open Group - Invite
+      your friends!"
     platform: whatsapp
     url: https://chat.whatsapp.com/KA2X3VmDwyyKzhtiOPVJfn
     locations:
@@ -2723,7 +2724,7 @@ groups:
     tags:
       - general
       - social
-  - name: Accommodation for Digital Nomads Prague - flats, rooms and coliving
+  - name: Accommodation for Digital Nomads Prague - flats, rooms and coliving 
       stays
     platform: facebook
     url: https://www.facebook.com/groups/1504614173169873/
@@ -2756,7 +2757,8 @@ groups:
       - social
   - name: Copenhagen Remote Workers, Freelancers and Digital Nomads
     platform: meetup
-    url: https://www.meetup.com/copenhagen-remote-workers-freelancers-and-digital-nomads/
+    url: 
+      https://www.meetup.com/copenhagen-remote-workers-freelancers-and-digital-nomads/
     locations:
       - continent: Europe
         country_id: DK
@@ -2971,7 +2973,7 @@ groups:
     tags:
       - networking
       - social
-  - name: Athens and all over Greece Digital Nomands accommodation, co-living
+  - name: Athens and all over Greece Digital Nomands accommodation, co-living 
       places
     platform: facebook
     url: https://www.facebook.com/groups/280269995847257/
@@ -3076,7 +3078,7 @@ groups:
     tags:
       - networking
       - social
-  - name: Digital Nomad accommodation in Budapest - flats, rooms and coliving
+  - name: Digital Nomad accommodation in Budapest - flats, rooms and coliving 
       stays
     platform: facebook
     url: https://www.facebook.com/groups/erasmusflatsberlin/
@@ -3128,7 +3130,8 @@ groups:
       - social
   - name: Nómadas digitales Indonesia
     platform: whatsapp
-    url: https://www.gruposviajeros.com/grupo-whatsapp/nomadas-digitales-en-indonesia/
+    url: 
+      https://www.gruposviajeros.com/grupo-whatsapp/nomadas-digitales-en-indonesia/
     locations:
       - continent: Asia
         country_id: ID
@@ -3431,7 +3434,7 @@ groups:
     tags:
       - networking
       - social
-  - name: 🇲🇹🏠💻 Accommodation for Digital Nomads in Malta (Coliving,
+  - name: 🇲🇹🏠💻 Accommodation for Digital Nomads in Malta (Coliving, 
       Flatshare...)
     platform: facebook
     url: https://www.facebook.com/groups/digitalnomadsmalta/
@@ -4159,7 +4162,8 @@ groups:
       - social
   - name: Nómadas digitales Indonesia
     platform: whatsapp
-    url: https://www.gruposviajeros.com/grupo-whatsapp/nomadas-digitales-en-espana/
+    url: 
+      https://www.gruposviajeros.com/grupo-whatsapp/nomadas-digitales-en-espana/
     locations:
       - continent: Europe
         country_id: ES
@@ -4196,7 +4200,8 @@ groups:
       - social
   - name: Santa Pola Remote Workers and Digital Nomads Meetup Group
     platform: meetup
-    url: https://www.meetup.com/santa-pola-remote-workers-digital-nomads-meetup-group/
+    url: 
+      https://www.meetup.com/santa-pola-remote-workers-digital-nomads-meetup-group/
     locations:
       - continent: Europe
         country_id: ES
@@ -4459,7 +4464,8 @@ groups:
       - social
   - name: Nómadas digitales en Tailandia
     platform: whatsapp
-    url: https://www.gruposviajeros.com/grupo-whatsapp/nomadas-digitales-en-tailandia/
+    url: 
+      https://www.gruposviajeros.com/grupo-whatsapp/nomadas-digitales-en-tailandia/
     locations:
       - continent: Asia
         country_id: TH
@@ -5281,7 +5287,8 @@ groups:
         city: Oaxaca City
     tags:
       - community
-  - name: "Healthcare Yucatan and Riviera Maya: | Playa del Carmen | Cancun | Tulum | Merida"
+  - name: "Healthcare Yucatan and Riviera Maya: | Playa del Carmen | Cancun | Tulum
+      | Merida"
 
     platform: whatsapp
     url: https://chat.whatsapp.com/JYQQ7P4EOSsCU3qQHI5R7R
@@ -5866,3 +5873,18 @@ groups:
       - housing
       - pets
       - exploring
+  - name: 'The Village: Santa Teresa'
+    platform: instagram
+    url: https://www.instagram.com/thevillagecommunity.co/
+    locations:
+      - continent: Central America
+        country_id: CR
+        city: Santa Teresa
+    language_id: en
+    commercial: true
+    tags:
+      - social
+      - events
+      - accommodation
+    description: 'Community for travelers and locals in Santa Teresa, Costa Rica:
+      daily events calendar, places to stay and local perks. Website: https://thevillagecommunity.co'
