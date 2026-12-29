@@ -341,6 +341,17 @@ jobs:
               return;
             }
 
+            if (existing && inconclusive.length > 0) {
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.number,
+                body,
+              });
+              core.info(`Issue #${existing.number} stays open: ${inconclusive.length} links have an unknown state.`);
+              return;
+            }
+
             if (existing) {
               await github.rest.issues.createComment({
                 owner: context.repo.owner,

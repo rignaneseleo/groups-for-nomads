@@ -7,6 +7,8 @@ Check WhatsApp invite links in data.yaml.
 - A revoked invite page has no group title and no group photo. A page with a
   title is active, even without a photo. A page with a photo but no title is a
   partial answer from WhatsApp, so it is INCONCLUSIVE.
+- When a run gets partial answers, a page without a title and without a photo
+  can also be a live group without a photo. That run reports it as INCONCLUSIVE.
 - Reports rate-limited or unreachable links as INCONCLUSIVE. Those are never
   treated as offline and are never removed by --apply.
 - Optional --apply mode updates names and removes inactive entries.
@@ -29,6 +31,10 @@ import yaml
 # The WhatsApp 429 window resets after about 255 s (measured 2026-09-13).
 DEFAULT_RATE_LIMIT_WAIT_S = 300
 DEFAULT_RATE_LIMIT_MAX_WAITS = 3
+
+REASON_PARTIAL_PAGE = "group photo without a title"
+REASON_REVOKED = "no group title and no group photo"
+REASON_NOT_CHECKED = "not checked (time budget used)"
 
 
 @dataclass
@@ -188,8 +194,8 @@ def _validate_link(
     if title:
         return LinkResult("active", "ok", title)
     if parser.main_block_has_image:
-        return LinkResult("inconclusive", "group photo without a title", "")
-    return LinkResult("inactive", "no group title and no group photo", "")
+        return LinkResult("inconclusive", REASON_PARTIAL_PAGE, "")
+    return LinkResult("inactive", REASON_REVOKED, "")
 
 
 def _sleep_with_jitter(delay_ms: int, jitter_ms: int) -> None:
@@ -270,11 +276,14 @@ def main() -> int:
     total = len(whatsapp_groups)
     print(f"Checking {total} WhatsApp links...")
     started = time.monotonic()
+    if args.time_budget_s > 0:
+        # A run can stop early. A random order lets each link get its turn.
+        random.shuffle(whatsapp_groups)
     for idx, group in enumerate(whatsapp_groups, start=1):
         url = group["url"].strip()
         name = str(group.get("name", "<unknown>"))
         if args.time_budget_s > 0 and time.monotonic() - started >= args.time_budget_s:
-            result = LinkResult("inconclusive", "not checked (time budget used)", "")
+            result = LinkResult("inconclusive", REASON_NOT_CHECKED, "")
         else:
             _sleep_with_jitter(max(0, args.delay_ms), max(0, args.jitter_ms))
             result = _validate_link(
@@ -316,6 +325,18 @@ def main() -> int:
         else:
             print(f"[{idx}/{total}] OK {name}")
 
+    if any(r["reason"] == REASON_PARTIAL_PAGE for r in inconclusive_records):
+        unsure = [r for r in offline_records if r["reason"] == REASON_REVOKED]
+        offline_records = [r for r in offline_records if r["reason"] != REASON_REVOKED]
+        for record in unsure:
+            reason = f"possibly offline: {REASON_REVOKED}, but this run got partial pages"
+            del inactive_urls[record["url"]]
+            inconclusive_urls[record["url"]] = reason
+            inconclusive_records.append({**record, "reason": reason})
+        print(f"Partial pages in this run: {len(unsure)} offline results are now inconclusive")
+
+    not_checked = sum(r["reason"] == REASON_NOT_CHECKED for r in inconclusive_records)
+
     print()
     print(f"Offline groups: {len(inactive_urls)}")
     print(f"Inconclusive groups: {len(inconclusive_urls)}")
@@ -323,7 +344,7 @@ def main() -> int:
 
     if args.report_file:
         report = {
-            "checked": total,
+            "checked": total - not_checked,
             "offline": offline_records,
             "inconclusive": inconclusive_records,
             "mismatches": mismatch_records,

@@ -195,10 +195,10 @@ def test_append_group_leaves_existing_entries_unchanged(tmp_path):
 
 def test_append_group_rejects_file_where_groups_is_not_last(tmp_path):
     path = tmp_path / "data.yaml"
-    before = "groups:\n  - name: a\n    url: https://example.com/old\nversion: '1'\n"
+    before = "groups:\n  - name: a\n    url: https://example.com/old\nother:\n  - name: b\n"
     path.write_text(before, encoding="utf-8")
 
-    with pytest.raises(Exception):
+    with pytest.raises(ValueError):
         process_new_group.append_group(path, _new_group())
 
     assert path.read_text(encoding="utf-8") == before

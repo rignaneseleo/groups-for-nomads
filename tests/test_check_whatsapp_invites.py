@@ -291,6 +291,7 @@ def test_time_budget_reports_remaining_links_as_inconclusive(monkeypatch, tmp_pa
     ]
     data_path = _write_data_file(tmp_path, groups)
     report_path = tmp_path / "report.json"
+    monkeypatch.setattr(checker.random, "shuffle", lambda _items: None)
     clock = iter([0, 0, 10, 20])
     monkeypatch.setattr(checker.time, "monotonic", lambda: next(clock))
     fetched = []
@@ -310,5 +311,38 @@ def test_time_budget_reports_remaining_links_as_inconclusive(monkeypatch, tmp_pa
     assert exit_code == 1
     assert fetched == [f"{OFFLINE_URL}0"]
     report = json.loads(report_path.read_text(encoding="utf-8"))
+    assert report["checked"] == 1
     assert [r["name"] for r in report["offline"]] == ["Group 0"]
     assert [r["name"] for r in report["inconclusive"]] == ["Group 1", "Group 2"]
+
+
+@pytest.mark.parametrize("partial, offline", [(False, 1), (True, 0)])
+def test_revoked_page_needs_a_run_without_partial_pages(
+    monkeypatch, tmp_path, partial, offline
+):
+    other_url = "https://chat.whatsapp.com/OKcode1"
+    groups = [
+        {"name": "Revoked", "platform": "whatsapp", "url": OFFLINE_URL},
+        {"name": "Live Group Name", "platform": "whatsapp", "url": other_url},
+    ]
+    data_path = _write_data_file(tmp_path, groups)
+    report_path = tmp_path / "report.json"
+    photo = '<img src="https://example.com/g.jpg">'
+
+    def fake_fetch(url, timeout_seconds=15):
+        if url == OFFLINE_URL:
+            return _page("<svg></svg>", "")
+        return _page(photo, "" if partial else "Live Group Name")
+
+    monkeypatch.setattr(checker, "_fetch_html", fake_fetch)
+
+    exit_code = _run(
+        monkeypatch,
+        ["--data-file", str(data_path), "--report-file", str(report_path), "--apply"],
+    )
+
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    remaining = yaml.safe_load(data_path.read_text(encoding="utf-8"))["groups"]
+    assert exit_code == offline
+    assert len(report["offline"]) == offline
+    assert len(remaining) == 2 - offline
