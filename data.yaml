@@ -60,39 +60,6 @@ groups:
     tags:
       - language_exchange
       - social
-  - name: "Sunshine Events!🍹"
-    platform: whatsapp
-    url: https://chat.whatsapp.com/Cnmp00nwROIGGq8HOK4SDa
-    locations:
-      - continent: Europe
-        country_id: NL
-        city: Maastricht
-    commercial: true
-    tags:
-      - couchsurfing
-      - events
-      - social
-  - name: "🇵🇹 Melanated People of Lisbon"
-    platform: whatsapp
-    url: https://chat.whatsapp.com/BDYR2HxmipbBtEngQ9i7t0
-    locations:
-      - continent: Europe
-        country_id: PT
-        city: Lisbon
-    tags:
-      - poc
-      - community
-  - name: CouchSurfing Barcelona
-    platform: whatsapp
-    url: https://chat.whatsapp.com/EqAYv1stKRa1iErgSUSKhi
-    locations:
-      - continent: Europe
-        country_id: ES
-        city: Barcelona
-    commercial: true
-    tags:
-      - couchsurfing
-      - accommodation
   - name: Nomads
     platform: telegram
     url: https://t.me/corralejo_nomads
@@ -174,13 +141,6 @@ groups:
     tags:
       - language_exchange
       - social
-  - name: "Dutchies in the United States 🇺🇸"
-    platform: whatsapp
-    url: https://chat.whatsapp.com/Jb2c1ovytaXAjpf1skYwin
-    locations:
-      - continent: North America
-        country_id: US
-    language_id: nl
   - name: "Costa Rica travelers 🇨🇷"
     platform: whatsapp
     url: https://chat.whatsapp.com/LkAt0e6qNLoB9gO2fGPEOO
@@ -349,26 +309,12 @@ groups:
       - continent: South America
         country_id: PE
   
-  - name: "Traveling in Peru 🇵🇪🎒🚙⛰️🏍️"
-    platform: whatsapp
-    url: https://chat.whatsapp.com/I6JorMDxvzd6Y2F1KwKLUm
-    locations:
-      - continent: South America
-        country_id: PE
-
   - name: "Travelers in Ecuador 🇪🇨"
     platform: whatsapp
     url: https://chat.whatsapp.com/DB3gnjnFVZ8AtI2hpjVgq9
     locations:
       - continent: South America
         country_id: EC
-
-  - name: "Travelers in Brazil 🇧🇷"
-    platform: whatsapp
-    url: https://chat.whatsapp.com/IF3aprJkPRDKz37tHKKly6
-    locations:
-      - continent: South America
-        country_id: BR
 
   - name: "Travelers in Mexico 🇲🇽"
     platform: whatsapp
@@ -489,15 +435,6 @@ groups:
     tags:
       - language_exchange
       - social
-
-  - name: "Backpackers Argentina 🇦🇷☀️"
-    platform: whatsapp
-    url: https://chat.whatsapp.com/ICfhLe2Kr2wEfZZnxUmtUr
-    locations:
-      - continent: South America
-        country_id: AR
-    tags:
-      - backpacking
 
   - name: "Travelers in Argentina 🇦🇷"
     platform: whatsapp
