@@ -1,3 +1,4 @@
+import io
 import os
 import sys
 import re
@@ -111,6 +112,35 @@ def create_group_entry(parsed_data):
 
     return group
 
+def append_group(file_path, group):
+    """
+    Appends the group to the end of the file as text.
+
+    Loading and dumping the whole file would reformat entries that did not
+    change, so only the new entry is written.
+    """
+    yaml = YAML()
+    yaml.width = 4096
+    yaml.indent(mapping=2, sequence=4, offset=2)
+    buffer = io.StringIO()
+    yaml.dump({'groups': [group]}, buffer)
+    entry = buffer.getvalue().split('\n', 1)[1]
+
+    with open(file_path, 'r', encoding='utf-8') as f:
+        content = f.read()
+    if content and not content.endswith('\n'):
+        content += '\n'
+    updated = content + entry
+
+    # The append is only correct when "groups" is the last key in the file.
+    before = (YAML(typ='safe').load(content) or {}).get('groups') or []
+    after = (YAML(typ='safe').load(updated) or {}).get('groups') or []
+    if len(after) != len(before) + 1 or after[-1]['url'] != group['url']:
+        raise ValueError(f"Could not append the group to {file_path}")
+
+    with open(file_path, 'w', encoding='utf-8') as f:
+        f.write(updated)
+
 def main():
     issue_body = os.environ.get('ISSUE_BODY')
     if not issue_body:
@@ -126,22 +156,7 @@ def main():
 
     new_group = create_group_entry(parsed_data)
 
-    yaml = YAML()
-    yaml.preserve_quotes = True
-    yaml.indent(mapping=2, sequence=4, offset=2)
-
-    file_path = 'data.yaml'
-
-    with open(file_path, 'r', encoding='utf-8') as f:
-        data = yaml.load(f)
-
-    if 'groups' not in data:
-        data['groups'] = []
-
-    data['groups'].append(new_group)
-
-    with open(file_path, 'w', encoding='utf-8') as f:
-        yaml.dump(data, f)
+    append_group('data.yaml', new_group)
 
     print(f"Added group: {new_group['name']}")
 

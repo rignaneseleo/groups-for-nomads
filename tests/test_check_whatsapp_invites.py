@@ -260,3 +260,55 @@ def test_report_file_content(monkeypatch, tmp_path):
             "url": mismatch_url,
         }
     ]
+
+
+def _page(img: str, title: str) -> str:
+    return VALID_HTML.replace('<img src="https://example.com/group.jpg">', img).replace(
+        "Live Group Name", title
+    )
+
+
+@pytest.mark.parametrize(
+    "img, title, status",
+    [
+        ("<svg></svg>", "Live Group Name", "active"),  # live group without a photo
+        ('<img src="https://example.com/g.jpg">', "", "inconclusive"),  # partial page
+        ("<svg></svg>", "", "inactive"),  # revoked invite
+    ],
+)
+def test_page_signature(monkeypatch, img, title, status):
+    monkeypatch.setattr(
+        checker, "_fetch_html", lambda url, timeout_seconds=15: _page(img, title)
+    )
+
+    assert checker._validate_link(OFFLINE_URL, retries=0).status == status
+
+
+def test_time_budget_reports_remaining_links_as_inconclusive(monkeypatch, tmp_path):
+    groups = [
+        {"name": f"Group {i}", "platform": "whatsapp", "url": f"{OFFLINE_URL}{i}"}
+        for i in range(3)
+    ]
+    data_path = _write_data_file(tmp_path, groups)
+    report_path = tmp_path / "report.json"
+    clock = iter([0, 0, 10, 20])
+    monkeypatch.setattr(checker.time, "monotonic", lambda: next(clock))
+    fetched = []
+
+    def fake_fetch(url, timeout_seconds=15):
+        fetched.append(url)
+        raise _http_error(404)
+
+    monkeypatch.setattr(checker, "_fetch_html", fake_fetch)
+
+    exit_code = _run(
+        monkeypatch,
+        ["--data-file", str(data_path), "--time-budget-s", "10"]
+        + ["--report-file", str(report_path)],
+    )
+
+    assert exit_code == 1
+    assert fetched == [f"{OFFLINE_URL}0"]
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    assert [r["name"] for r in report["offline"]] == ["Group 0"]
+    assert [r["name"] for r in report["inconclusive"]] == ["Group 1", "Group 2"]

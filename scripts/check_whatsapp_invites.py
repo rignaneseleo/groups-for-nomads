@@ -4,6 +4,9 @@ Check WhatsApp invite links in data.yaml.
 
 - Fails when inactive/offline links are found.
 - Warns when invite page title differs from group name.
+- A revoked invite page has no group title and no group photo. A page with a
+  title is active, even without a photo. A page with a photo but no title is a
+  partial answer from WhatsApp, so it is INCONCLUSIVE.
 - Reports rate-limited or unreachable links as INCONCLUSIVE. Those are never
   treated as offline and are never removed by --apply.
 - Optional --apply mode updates names and removes inactive entries.
@@ -25,7 +28,7 @@ import yaml
 
 # The WhatsApp 429 window resets after about 255 s (measured 2026-09-13).
 DEFAULT_RATE_LIMIT_WAIT_S = 300
-DEFAULT_RATE_LIMIT_MAX_WAITS = 12
+DEFAULT_RATE_LIMIT_MAX_WAITS = 3
 
 
 @dataclass
@@ -181,14 +184,12 @@ def _validate_link(
     if not web_button_href.startswith("https://web.whatsapp.com/accept?code="):
         return LinkResult("inactive", "missing/invalid #whatsapp-web-button href", "")
 
-    if not parser.main_block_has_image:
-        return LinkResult("inactive", "group image is missing", "")
-
     title = next((t for t in parser.main_block_h3_texts if t), "")
-    if not title:
-        return LinkResult("inactive", "group title is empty", "")
-
-    return LinkResult("active", "ok", title)
+    if title:
+        return LinkResult("active", "ok", title)
+    if parser.main_block_has_image:
+        return LinkResult("inconclusive", "group photo without a title", "")
+    return LinkResult("inactive", "no group title and no group photo", "")
 
 
 def _sleep_with_jitter(delay_ms: int, jitter_ms: int) -> None:
@@ -211,6 +212,13 @@ def main() -> int:
     )
     parser.add_argument(
         "--rate-limit-max-waits", type=int, default=DEFAULT_RATE_LIMIT_MAX_WAITS
+    )
+    parser.add_argument(
+        "--time-budget-s",
+        type=int,
+        default=0,
+        help="Stop fetching after this many seconds and report the remaining "
+        "links as inconclusive (0 = no limit).",
     )
     parser.add_argument("--report-file", default="")
     args = parser.parse_args()
@@ -261,16 +269,20 @@ def main() -> int:
 
     total = len(whatsapp_groups)
     print(f"Checking {total} WhatsApp links...")
+    started = time.monotonic()
     for idx, group in enumerate(whatsapp_groups, start=1):
         url = group["url"].strip()
         name = str(group.get("name", "<unknown>"))
-        _sleep_with_jitter(max(0, args.delay_ms), max(0, args.jitter_ms))
-        result = _validate_link(
-            url,
-            max(0, args.retries),
-            max(0, args.rate_limit_wait_s),
-            max(0, args.rate_limit_max_waits),
-        )
+        if args.time_budget_s > 0 and time.monotonic() - started >= args.time_budget_s:
+            result = LinkResult("inconclusive", "not checked (time budget used)", "")
+        else:
+            _sleep_with_jitter(max(0, args.delay_ms), max(0, args.jitter_ms))
+            result = _validate_link(
+                url,
+                max(0, args.retries),
+                max(0, args.rate_limit_wait_s),
+                max(0, args.rate_limit_max_waits),
+            )
 
         if result.status == "inconclusive":
             inconclusive_urls[url] = result.reason

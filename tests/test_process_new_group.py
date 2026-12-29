@@ -167,3 +167,38 @@ def test_create_group_entry_commercial():
     }
     entry = process_new_group.create_group_entry(parsed_data)
     assert entry['commercial'] is True
+
+
+LONG_NAME = "A long group name that goes past eighty characters: | Playa | Cancun | Tulum | Merida"
+
+
+def _new_group():
+    return process_new_group.create_group_entry(
+        {"name": LONG_NAME, "platform": "instagram", "url": "https://example.com/new"}
+    )
+
+
+def test_append_group_leaves_existing_entries_unchanged(tmp_path):
+    path = tmp_path / "data.yaml"
+    before = f'groups:\n  - name: "{LONG_NAME}"\n\n    url: https://example.com/old'
+    path.write_text(before, encoding="utf-8")
+
+    process_new_group.append_group(path, _new_group())
+
+    after = path.read_text(encoding="utf-8")
+    assert after == before + (
+        f"\n  - name: '{LONG_NAME}'\n"
+        "    platform: instagram\n"
+        "    url: https://example.com/new\n"
+    )
+
+
+def test_append_group_rejects_file_where_groups_is_not_last(tmp_path):
+    path = tmp_path / "data.yaml"
+    before = "groups:\n  - name: a\n    url: https://example.com/old\nversion: '1'\n"
+    path.write_text(before, encoding="utf-8")
+
+    with pytest.raises(Exception):
+        process_new_group.append_group(path, _new_group())
+
+    assert path.read_text(encoding="utf-8") == before
