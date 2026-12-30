@@ -33,7 +33,9 @@ jobs:
       # WhatsApp rate-limits after about 52 invite fetches per IP.
       # The window resets after about 255 s, so wait 300 s and retry.
       WHATSAPP_RATE_LIMIT_WAIT_S: "300"
-      WHATSAPP_RATE_LIMIT_MAX_WAITS: "12"
+      WHATSAPP_RATE_LIMIT_MAX_WAITS: "3"
+      # Stop before timeout-minutes, so that the run always writes a report.
+      WHATSAPP_TIME_BUDGET_S: "15000"
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -86,6 +88,7 @@ jobs:
             --retries "$WHATSAPP_LINK_MAX_RETRIES" \
             --rate-limit-wait-s "$WHATSAPP_RATE_LIMIT_WAIT_S" \
             --rate-limit-max-waits "$WHATSAPP_RATE_LIMIT_MAX_WAITS" \
+            --time-budget-s "$WHATSAPP_TIME_BUDGET_S" \
             --report-file whatsapp_invite_report.json \
             $URLS_ARG \
             $APPLY_FLAG 2>&1 | tee whatsapp_invite_check.log
@@ -252,10 +255,12 @@ jobs:
               try {
                 report = JSON.parse(fs.readFileSync(reportPath, "utf8"));
               } catch (err) {
-                core.warning(`Could not parse ${reportPath}: ${err}`);
+                core.warning(`Could not parse ${reportPath}: ${err}. The tracking issue stays unchanged.`);
+                return;
               }
             } else {
-              core.warning(`${reportPath} not found. Treating the report as empty.`);
+              core.warning(`${reportPath} not found. The tracking issue stays unchanged.`);
+              return;
             }
 
             const offline = Array.isArray(report.offline) ? report.offline : [];
@@ -333,6 +338,18 @@ jobs:
                 });
                 core.info(`Created issue #${created.data.number}.`);
               }
+              return;
+            }
+
+            if (existing && inconclusive.length > 0) {
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.number,
+                title: `${titlePrefix} (0 confirmed)`,
+                body,
+              });
+              core.info(`Issue #${existing.number} stays open: ${inconclusive.length} links have an unknown state.`);
               return;
             }
 

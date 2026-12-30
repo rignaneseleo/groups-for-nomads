@@ -152,7 +152,7 @@ Automatically generates the directory:
 
 ### Link Checker
 
-Runs weekly to identify broken invitation links.
+Runs weekly to identify broken invitation links. It keeps one open issue labelled `broken-links` up to date, and closes it when no link is broken. WhatsApp invites are not part of this run, because they have their own check. An HTTP 429 (rate limited) does not count as broken.
 
 This helps keep the directory accurate.
 
@@ -171,7 +171,9 @@ Features:
 
 WhatsApp rate-limits the invite pages after about 52 fetches per IP, so the weekly run waits `WHATSAPP_RATE_LIMIT_WAIT_S` seconds and retries when it gets an HTTP 429. A link that stays rate-limited or unreachable is reported as **inconclusive**, never as offline, and is never removed.
 
-The weekly run keeps one open issue labelled `whatsapp-check` with the current offline groups, and closes it when every link is active again.
+A valid invite page that has no group title **and** no group photo means that the invite is revoked. If the same run also got partial pages from WhatsApp, the result is **inconclusive**. The weekly run has a time budget and checks the links in a random order, so one run does not always check every link.
+
+The weekly run keeps one open issue labelled `whatsapp-check` with the current offline groups, and closes it when a run confirms that every link is active.
 
 Manual mode (`workflow_dispatch`) with `apply_changes=true` can:
 

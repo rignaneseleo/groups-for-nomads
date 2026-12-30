@@ -60,39 +60,6 @@ groups:
     tags:
       - language_exchange
       - social
-  - name: "Sunshine Events!🍹"
-    platform: whatsapp
-    url: https://chat.whatsapp.com/Cnmp00nwROIGGq8HOK4SDa
-    locations:
-      - continent: Europe
-        country_id: NL
-        city: Maastricht
-    commercial: true
-    tags:
-      - couchsurfing
-      - events
-      - social
-  - name: "🇵🇹 Melanated People of Lisbon"
-    platform: whatsapp
-    url: https://chat.whatsapp.com/BDYR2HxmipbBtEngQ9i7t0
-    locations:
-      - continent: Europe
-        country_id: PT
-        city: Lisbon
-    tags:
-      - poc
-      - community
-  - name: CouchSurfing Barcelona
-    platform: whatsapp
-    url: https://chat.whatsapp.com/EqAYv1stKRa1iErgSUSKhi
-    locations:
-      - continent: Europe
-        country_id: ES
-        city: Barcelona
-    commercial: true
-    tags:
-      - couchsurfing
-      - accommodation
   - name: Nomads
     platform: telegram
     url: https://t.me/corralejo_nomads
@@ -174,13 +141,6 @@ groups:
     tags:
       - language_exchange
       - social
-  - name: "Dutchies in the United States 🇺🇸"
-    platform: whatsapp
-    url: https://chat.whatsapp.com/Jb2c1ovytaXAjpf1skYwin
-    locations:
-      - continent: North America
-        country_id: US
-    language_id: nl
   - name: "Costa Rica travelers 🇨🇷"
     platform: whatsapp
     url: https://chat.whatsapp.com/LkAt0e6qNLoB9gO2fGPEOO
@@ -349,26 +309,12 @@ groups:
       - continent: South America
         country_id: PE
   
-  - name: "Traveling in Peru 🇵🇪🎒🚙⛰️🏍️"
-    platform: whatsapp
-    url: https://chat.whatsapp.com/I6JorMDxvzd6Y2F1KwKLUm
-    locations:
-      - continent: South America
-        country_id: PE
-
   - name: "Travelers in Ecuador 🇪🇨"
     platform: whatsapp
     url: https://chat.whatsapp.com/DB3gnjnFVZ8AtI2hpjVgq9
     locations:
       - continent: South America
         country_id: EC
-
-  - name: "Travelers in Brazil 🇧🇷"
-    platform: whatsapp
-    url: https://chat.whatsapp.com/IF3aprJkPRDKz37tHKKly6
-    locations:
-      - continent: South America
-        country_id: BR
 
   - name: "Travelers in Mexico 🇲🇽"
     platform: whatsapp
@@ -489,15 +435,6 @@ groups:
     tags:
       - language_exchange
       - social
-
-  - name: "Backpackers Argentina 🇦🇷☀️"
-    platform: whatsapp
-    url: https://chat.whatsapp.com/ICfhLe2Kr2wEfZZnxUmtUr
-    locations:
-      - continent: South America
-        country_id: AR
-    tags:
-      - backpacking
 
   - name: "Travelers in Argentina 🇦🇷"
     platform: whatsapp
@@ -3126,15 +3063,6 @@ groups:
     tags:
       - networking
       - social
-  - name: Nómadas digitales Indonesia
-    platform: whatsapp
-    url: https://www.gruposviajeros.com/grupo-whatsapp/nomadas-digitales-en-indonesia/
-    locations:
-      - continent: Asia
-        country_id: ID
-    tags:
-      - networking
-      - social
   - name: Bandung Freelancers
     platform: meetup
     url: https://www.meetup.com/bandung-freelancers/
@@ -4157,15 +4085,6 @@ groups:
     tags:
       - networking
       - social
-  - name: Nómadas digitales Indonesia
-    platform: whatsapp
-    url: https://www.gruposviajeros.com/grupo-whatsapp/nomadas-digitales-en-espana/
-    locations:
-      - continent: Europe
-        country_id: ES
-    tags:
-      - networking
-      - social
   - name: Digital Nomads Spain
     platform: facebook
     url: https://es-es.facebook.com/groups/digitalnomadsspain/
@@ -4451,15 +4370,6 @@ groups:
   - name: Welcome to r/Thailand
     platform: reddit
     url: https://www.reddit.com/r/Thailand/
-    locations:
-      - continent: Asia
-        country_id: TH
-    tags:
-      - networking
-      - social
-  - name: Nómadas digitales en Tailandia
-    platform: whatsapp
-    url: https://www.gruposviajeros.com/grupo-whatsapp/nomadas-digitales-en-tailandia/
     locations:
       - continent: Asia
         country_id: TH
@@ -5866,3 +5776,17 @@ groups:
       - housing
       - pets
       - exploring
+  - name: 'The Village: Santa Teresa'
+    platform: instagram
+    url: https://www.instagram.com/thevillagecommunity.co/
+    locations:
+      - continent: Central America
+        country_id: CR
+        city: Santa Teresa
+    language_id: en
+    commercial: true
+    tags:
+      - social
+      - events
+      - accommodation
+    description: 'Community for travelers and locals in Santa Teresa, Costa Rica: daily events calendar, places to stay and local perks. Website: https://thevillagecommunity.co'

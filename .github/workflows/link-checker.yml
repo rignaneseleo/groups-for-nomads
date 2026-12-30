@@ -34,6 +34,7 @@ jobs:
             --verbose
             --no-progress
             --exclude 'reddit\.com'
+            --accept '100..=103,200..=299,429'
             -- /tmp/new_urls.txt
           fail: true
         env:

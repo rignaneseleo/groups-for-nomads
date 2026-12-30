@@ -5,12 +5,18 @@ on:
     - cron: "0 3 * * 1" # Weekly on Mondays at 3 AM UTC
   workflow_dispatch:
 
+permissions:
+  contents: read
+  issues: write
+
 jobs:
   check-all-links:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
 
+      # WhatsApp invites have their own check (whatsapp-invite-check.yml).
+      # HTTP 429 means "rate limited", not "broken".
       - name: Check all links
         id: lychee
         uses: lycheeverse/lychee-action@v2.9.0
@@ -19,6 +25,8 @@ jobs:
             --verbose
             --no-progress
             --exclude 'reddit\.com'
+            --exclude '^https://chat\.whatsapp\.com/'
+            --accept '100..=103,200..=299,429'
             --max-concurrency 2
             --max-retries 3
             --retry-wait-time 10
@@ -27,10 +35,35 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Create issue on broken links
-        if: steps.lychee.outputs.exit_code != 0
+      - name: Find the open report issue
+        id: report
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          number=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open \
+            --label broken-links --limit 100 --json number,title \
+            --jq '[.[] | select(.title == "Broken links detected") | .number] | max // empty')
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+
+      # An empty issue-number creates a new issue. A number updates that issue.
+      - name: Create or update the report issue
+        if: steps.lychee.outputs.exit_code == 2
         uses: peter-evans/create-issue-from-file@v4
         with:
+          issue-number: ${{ steps.report.outputs.number }}
           title: "Broken links detected"
           content-filepath: ./lychee/out.md
           labels: broken-links
+
+      - name: Close the report issue when no link is broken
+        if: steps.lychee.outputs.exit_code == 0 && steps.report.outputs.number != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NUMBER: ${{ steps.report.outputs.number }}
+          RUN_URL: "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+        run: gh issue close "$NUMBER" --repo "$GITHUB_REPOSITORY" --comment "No broken links as of $RUN_URL"
+
+      # lychee exits with 0 (clean) or 2 (broken links). Other codes are errors.
+      - name: Fail when lychee did not complete
+        if: steps.lychee.outputs.exit_code != 0 && steps.lychee.outputs.exit_code != 2
+        run: exit 1
